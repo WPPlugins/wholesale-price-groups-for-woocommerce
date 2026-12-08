@@ -1,0 +1,117 @@
+<div class="acwpg-toc">
+	<strong>Contents</strong>
+	<ol>
+		<li><a href="#acwpg-what">What this plugin does</a></li>
+		<li><a href="#acwpg-start">Quick start</a></li>
+		<li><a href="#acwpg-groups">Creating price groups</a></li>
+		<li><a href="#acwpg-assign">Assigning customers to a group</a></li>
+		<li><a href="#acwpg-products">Prices on a single product</a></li>
+		<li><a href="#acwpg-variable">Variable products</a></li>
+		<li><a href="#acwpg-calc">How the final price is calculated</a></li>
+		<li><a href="#acwpg-privacy">Privacy: what customers can see</a></li>
+		<li><a href="#acwpg-faq">Questions and troubleshooting</a></li>
+		<li><a href="#acwpg-pro">What Pro adds</a></li>
+	</ol>
+</div>
+
+<h2 id="acwpg-what">1. What this plugin does</h2>
+<p>Wholesale Price Groups lets you sell the same products at different prices to different customers. You create <strong>groups</strong> with any name you like (for example "Gold wholesaler", "Reseller" or "Partner"), give each group a discount, and then put your customers in the group that fits them.</p>
+<p>When a customer who belongs to a group logs in, every price in the shop changes for them: catalogue, product page, cart, checkout and the order total. Customers without a group, and visitors who are not logged in, see your normal prices.</p>
+<div class="acwpg-note">
+	<strong>Good to know:</strong> customers are never told which group they are in, and group names are never shown on the site. Everything described in this guide is visible to shop administrators only.
+</div>
+
+<h2 id="acwpg-start">2. Quick start</h2>
+<ol>
+	<li>Go to <strong>WooCommerce → Settings → Wholesale</strong> and create your first group with a name and a discount.</li>
+	<li>Go to <strong>Users</strong>, edit a customer and choose the group in the <strong>Wholesale pricing</strong> section. Save.</li>
+	<li>Log in as that customer (or use a private browser window) and look at the shop: prices are now discounted.</li>
+</ol>
+<p>That is all you need for a simple setup. The next sections explain each step in detail.</p>
+
+<h2 id="acwpg-groups">3. Creating price groups</h2>
+<p>Open <strong>WooCommerce → Settings → Wholesale</strong>. The table lists your groups, and each row has three fields:</p>
+<table>
+	<tr><th>Field</th><th>What it does</th></tr>
+	<tr><td>Group name</td><td>The name you see in the admin area. You can rename it at any time without losing anything.</td></tr>
+	<tr><td>Global discount (%)</td><td>A percentage taken off the standard price of <strong>every</strong> product for customers in this group. Use 0 for no global discount.</td></tr>
+	<tr><td>Remove</td><td>Tick it and save to delete the group.</td></tr>
+</table>
+<p>Press <strong>Add group</strong> to add a new row, then press <strong>Save changes</strong> at the bottom of the page. You can create as many groups as you need.</p>
+<div class="acwpg-warn">
+	<strong>Removing a group</strong> does not delete any customer. The customers who were in it simply go back to standard prices. The fixed prices saved on your products for that group are no longer used.
+</div>
+
+<h2 id="acwpg-assign">4. Assigning customers to a group</h2>
+<p>Assignment is manual, so you always decide who gets which prices.</p>
+<ol>
+	<li>Go to <strong>Users</strong> and click <strong>Edit</strong> on the customer.</li>
+	<li>Scroll to <strong>Wholesale pricing</strong> and choose a value in <strong>Price group</strong>. "Standard prices" means no group.</li>
+	<li>Click <strong>Update User</strong>.</li>
+</ol>
+<p>In the <strong>Users</strong> list there is also a <strong>Price group</strong> column, so you can see at a glance who belongs to which group.</p>
+
+<h2 id="acwpg-products">5. Prices on a single product</h2>
+<p>The global discount is often enough. When one product needs different treatment, open the product and go to <strong>Product data → Wholesale prices</strong>. For each group you will find two optional fields:</p>
+<table>
+	<tr><th>Field</th><th>What it does</th></tr>
+	<tr><td>Fixed price</td><td>Customers in the group pay exactly this price for this product. It replaces every discount.</td></tr>
+	<tr><td>Extra discount (%)</td><td>An additional percentage taken off <strong>after</strong> the global discount of the group. Ignored if a fixed price is set.</td></tr>
+</table>
+<p>Leave both fields empty and the product simply follows the global discount of the group.</p>
+
+<h2 id="acwpg-variable">6. Variable products</h2>
+<p>For products with variations (sizes, colours and so on), the same two fields are available <strong>on each variation</strong>. Open the <strong>Variations</strong> tab, expand a variation, and you will find the fixed price and extra discount for every group under its regular price.</p>
+<p>This lets you give a different wholesale price to each size or colour. Variations you leave empty follow the global discount of the group. The price range shown on the category and product pages ("from X to Y") is calculated correctly for each group.</p>
+
+<h2 id="acwpg-calc">7. How the final price is calculated</h2>
+<p>For a customer in a group, the plugin looks at each product in this order and stops at the first rule that applies:</p>
+<ol>
+	<li><strong>Fixed price</strong> set for the product (or variation) and the group: that is the price.</li>
+	<li><strong>Global discount</strong> of the group, followed by the product's <strong>extra discount</strong>, if any.</li>
+	<li>Nothing set: the <strong>standard price</strong>.</li>
+</ol>
+<p><strong>Example.</strong> A product costs 100. The group "Gold wholesaler" has a global discount of 20%.</p>
+<ul>
+	<li>No product settings: the customer pays 80.</li>
+	<li>Extra discount of 10% on the product: 100 − 20% = 80, then 80 − 10% = 72.</li>
+	<li>Fixed price of 65 on the product: the customer pays 65.</li>
+</ul>
+<p>If a product is already on sale, the group discount is calculated on the price the customer would normally pay. Coupons and taxes work as usual on the resulting price. Orders keep the price that was applied when they were placed, so changing a group later never alters past orders.</p>
+
+<h2 id="acwpg-privacy">8. Privacy: what customers can see</h2>
+<ul>
+	<li>Customers never see the name of their group, or that groups exist.</li>
+	<li>The group field is not shown on the customer's own profile page, and a customer cannot change it.</li>
+	<li>Only users with the WooCommerce shop-manager permission (and administrators) can see the settings, the product fields, the user field and this guide.</li>
+</ul>
+<p>The permission required can be restricted further, for example to administrators only, with the <code>acwpg_admin_capability</code> filter.</p>
+
+<h2 id="acwpg-faq">9. Questions and troubleshooting</h2>
+
+<h3>The customer sees the normal prices.</h3>
+<ul>
+	<li>They must be <strong>logged in</strong>. Visitors who are not logged in always see standard prices.</li>
+	<li>Check the user's group in <strong>Users → Edit user → Wholesale pricing</strong>.</li>
+	<li>Check that the group has a global discount above 0, or that the product has its own fixed price or extra discount.</li>
+	<li>If you use a caching plugin or server cache, make sure pages are not cached for logged-in users. Most caching plugins do this by default. If prices look wrong, clear the cache.</li>
+</ul>
+
+<h3>I see the normal price in the product editor.</h3>
+<p>This is intended. In the admin area you always see the real prices, so that you can edit them safely. Test the discounted prices from a customer account.</p>
+
+<h3>I want a different discount on one product only.</h3>
+<p>Use the <strong>Fixed price</strong> or <strong>Extra discount</strong> field on that product, as described in section 5.</p>
+
+<h3>Can a customer be in two groups?</h3>
+<p>No. Each customer has one group at a time. To change it, edit the customer and pick another group.</p>
+
+<h3>What happens if I deactivate the plugin?</h3>
+<p>Your groups, product prices and assignments stay saved, but prices go back to normal for everyone. If you activate the plugin again, everything works as before.</p>
+
+<h2 id="acwpg-pro">10. What Pro adds</h2>
+<p>The free version covers the basics. The Pro version adds, among other things: offer start and end dates, quantity discounts, personal prices for single customers, a minimum order and allowed payment and shipping methods for each group, CSV import and export, wholesaler registration with approval, and business fields (company name, VAT number and more) in the registration form and at checkout.</p>
+<p>See the full comparison in <strong>WooCommerce → Wholesale Pro</strong>.</p>
+<div class="acwpg-note">
+	If you move from Pro back to the free version, your groups and fixed prices keep working. Features that exist only in Pro, such as offer dates, are ignored: a price that had an end date will stay active until you change it.
+</div>

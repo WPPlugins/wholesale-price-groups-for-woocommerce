@@ -1,0 +1,117 @@
+<div class="acwpg-toc">
+	<strong>Indice</strong>
+	<ol>
+		<li><a href="#acwpg-what">Cosa fa questo plugin</a></li>
+		<li><a href="#acwpg-start">Come iniziare</a></li>
+		<li><a href="#acwpg-groups">Creare i gruppi di prezzo</a></li>
+		<li><a href="#acwpg-assign">Assegnare i clienti a un gruppo</a></li>
+		<li><a href="#acwpg-products">Prezzi sul singolo prodotto</a></li>
+		<li><a href="#acwpg-variable">Prodotti variabili</a></li>
+		<li><a href="#acwpg-calc">Come viene calcolato il prezzo finale</a></li>
+		<li><a href="#acwpg-privacy">Privacy: cosa vedono i clienti</a></li>
+		<li><a href="#acwpg-faq">Domande e risoluzione dei problemi</a></li>
+		<li><a href="#acwpg-pro">Cosa aggiunge la versione Pro</a></li>
+	</ol>
+</div>
+
+<h2 id="acwpg-what">1. Cosa fa questo plugin</h2>
+<p>Wholesale Price Groups ti permette di vendere gli stessi prodotti a prezzi diversi a clienti diversi. Crei dei <strong>gruppi</strong> con il nome che preferisci (per esempio "Grossista Gold", "Rivenditore" o "Partner"), assegni a ogni gruppo uno sconto e poi inserisci i tuoi clienti nel gruppo più adatto.</p>
+<p>Quando un cliente che appartiene a un gruppo accede al sito, tutti i prezzi del negozio cambiano per lui: catalogo, pagina prodotto, carrello, checkout e totale dell'ordine. I clienti senza gruppo e i visitatori che non hanno effettuato l'accesso vedono i prezzi normali.</p>
+<div class="acwpg-note">
+	<strong>Da sapere:</strong> i clienti non vengono mai informati del gruppo a cui appartengono e i nomi dei gruppi non compaiono mai sul sito. Tutto ciò che è descritto in questa guida è visibile solo agli amministratori del negozio.
+</div>
+
+<h2 id="acwpg-start">2. Come iniziare</h2>
+<ol>
+	<li>Vai su <strong>WooCommerce → Impostazioni → Grossisti</strong> e crea il tuo primo gruppo, con un nome e uno sconto.</li>
+	<li>Vai su <strong>Utenti</strong>, modifica un cliente e scegli il gruppo nella sezione <strong>Prezzi grossisti</strong>. Salva.</li>
+	<li>Accedi come quel cliente (o usa una finestra del browser in incognito) e guarda il negozio: i prezzi sono scontati.</li>
+</ol>
+<p>Per una configurazione semplice basta questo. Le sezioni seguenti spiegano ogni passaggio nel dettaglio.</p>
+
+<h2 id="acwpg-groups">3. Creare i gruppi di prezzo</h2>
+<p>Apri <strong>WooCommerce → Impostazioni → Grossisti</strong>. La tabella elenca i tuoi gruppi e ogni riga ha tre campi:</p>
+<table>
+	<tr><th>Campo</th><th>Cosa fa</th></tr>
+	<tr><td>Nome gruppo</td><td>Il nome che vedi nell'area di amministrazione. Puoi rinominarlo in qualsiasi momento senza perdere nulla.</td></tr>
+	<tr><td>Sconto globale (%)</td><td>Una percentuale tolta dal prezzo standard di <strong>tutti</strong> i prodotti per i clienti di questo gruppo. Usa 0 per nessuno sconto globale.</td></tr>
+	<tr><td>Elimina</td><td>Spuntalo e salva per eliminare il gruppo.</td></tr>
+</table>
+<p>Premi <strong>Aggiungi gruppo</strong> per inserire una nuova riga, poi premi <strong>Salva le modifiche</strong> in fondo alla pagina. Puoi creare tutti i gruppi che ti servono.</p>
+<div class="acwpg-warn">
+	<strong>Rimuovere un gruppo</strong> non elimina nessun cliente. I clienti che ne facevano parte tornano semplicemente ai prezzi standard. I prezzi fissi salvati sui prodotti per quel gruppo non vengono più utilizzati.
+</div>
+
+<h2 id="acwpg-assign">4. Assegnare i clienti a un gruppo</h2>
+<p>L'assegnazione è manuale, così decidi sempre tu chi ottiene quali prezzi.</p>
+<ol>
+	<li>Vai su <strong>Utenti</strong> e clicca su <strong>Modifica</strong> accanto al cliente.</li>
+	<li>Scorri fino a <strong>Prezzi grossisti</strong> e scegli un valore in <strong>Gruppo di prezzo</strong>. "Prezzi standard" significa nessun gruppo.</li>
+	<li>Clicca su <strong>Aggiorna utente</strong>.</li>
+</ol>
+<p>Nell'elenco <strong>Utenti</strong> trovi anche la colonna <strong>Gruppo di prezzo</strong>, così vedi subito chi appartiene a quale gruppo.</p>
+
+<h2 id="acwpg-products">5. Prezzi sul singolo prodotto</h2>
+<p>Spesso lo sconto globale basta. Quando un prodotto richiede un trattamento diverso, aprilo e vai su <strong>Dati prodotto → Prezzi grossisti</strong>. Per ogni gruppo trovi due campi facoltativi:</p>
+<table>
+	<tr><th>Campo</th><th>Cosa fa</th></tr>
+	<tr><td>Prezzo fisso</td><td>I clienti del gruppo pagano esattamente questo prezzo per questo prodotto. Sostituisce qualsiasi sconto.</td></tr>
+	<tr><td>Sconto extra (%)</td><td>Una percentuale aggiuntiva tolta <strong>dopo</strong> lo sconto globale del gruppo. Viene ignorata se è impostato un prezzo fisso.</td></tr>
+</table>
+<p>Se lasci vuoti entrambi i campi, il prodotto segue semplicemente lo sconto globale del gruppo.</p>
+
+<h2 id="acwpg-variable">6. Prodotti variabili</h2>
+<p>Per i prodotti con variazioni (taglie, colori e così via) gli stessi due campi sono disponibili <strong>su ogni variazione</strong>. Apri la scheda <strong>Variazioni</strong>, espandi una variazione e troverai il prezzo fisso e lo sconto extra di ogni gruppo sotto il prezzo di listino.</p>
+<p>In questo modo puoi dare un prezzo all'ingrosso diverso a ogni taglia o colore. Le variazioni che lasci vuote seguono lo sconto globale del gruppo. L'intervallo di prezzo mostrato nelle pagine di categoria e di prodotto ("da X a Y") viene calcolato correttamente per ogni gruppo.</p>
+
+<h2 id="acwpg-calc">7. Come viene calcolato il prezzo finale</h2>
+<p>Per un cliente che appartiene a un gruppo, il plugin valuta ogni prodotto in quest'ordine e si ferma alla prima regola che si applica:</p>
+<ol>
+	<li><strong>Prezzo fisso</strong> impostato per il prodotto (o la variazione) e per il gruppo: quello è il prezzo.</li>
+	<li><strong>Sconto globale</strong> del gruppo, seguito dallo <strong>sconto extra</strong> del prodotto, se presente.</li>
+	<li>Nessuna regola impostata: il <strong>prezzo standard</strong>.</li>
+</ol>
+<p><strong>Esempio.</strong> Un prodotto costa 100. Il gruppo "Grossista Gold" ha uno sconto globale del 20%.</p>
+<ul>
+	<li>Nessuna impostazione sul prodotto: il cliente paga 80.</li>
+	<li>Sconto extra del 10% sul prodotto: 100 − 20% = 80, poi 80 − 10% = 72.</li>
+	<li>Prezzo fisso di 65 sul prodotto: il cliente paga 65.</li>
+</ul>
+<p>Se un prodotto è già in offerta, lo sconto del gruppo viene calcolato sul prezzo che il cliente pagherebbe normalmente. Coupon e imposte funzionano come sempre sul prezzo risultante. Gli ordini conservano il prezzo applicato al momento dell'acquisto, quindi modificare un gruppo in seguito non cambia mai gli ordini passati.</p>
+
+<h2 id="acwpg-privacy">8. Privacy: cosa vedono i clienti</h2>
+<ul>
+	<li>I clienti non vedono mai il nome del loro gruppo, né che esistano dei gruppi.</li>
+	<li>Il campo del gruppo non compare nella pagina del profilo del cliente e un cliente non può modificarlo.</li>
+	<li>Solo gli utenti con il permesso di gestore del negozio WooCommerce (e gli amministratori) possono vedere le impostazioni, i campi sui prodotti, il campo sull'utente e questa guida.</li>
+</ul>
+<p>Il permesso richiesto può essere ristretto ulteriormente, per esempio ai soli amministratori, con il filtro <code>acwpg_admin_capability</code>.</p>
+
+<h2 id="acwpg-faq">9. Domande e risoluzione dei problemi</h2>
+
+<h3>Il cliente vede i prezzi normali.</h3>
+<ul>
+	<li>Deve aver <strong>effettuato l'accesso</strong>. I visitatori non connessi vedono sempre i prezzi standard.</li>
+	<li>Controlla il gruppo dell'utente in <strong>Utenti → Modifica utente → Prezzi grossisti</strong>.</li>
+	<li>Controlla che il gruppo abbia uno sconto globale superiore a 0, oppure che il prodotto abbia un prezzo fisso o uno sconto extra.</li>
+	<li>Se usi un plugin di cache o una cache del server, assicurati che le pagine non vengano messe in cache per gli utenti connessi. La maggior parte dei plugin di cache lo fa già di default. Se i prezzi sembrano sbagliati, svuota la cache.</li>
+</ul>
+
+<h3>Nell'editor del prodotto vedo il prezzo normale.</h3>
+<p>È voluto. Nell'area di amministrazione vedi sempre i prezzi reali, così puoi modificarli in sicurezza. Prova i prezzi scontati da un account cliente.</p>
+
+<h3>Voglio uno sconto diverso su un solo prodotto.</h3>
+<p>Usa il campo <strong>Prezzo fisso</strong> o <strong>Sconto extra</strong> su quel prodotto, come descritto nella sezione 5.</p>
+
+<h3>Un cliente può far parte di due gruppi?</h3>
+<p>No. Ogni cliente ha un solo gruppo alla volta. Per cambiarlo, modifica il cliente e scegli un altro gruppo.</p>
+
+<h3>Cosa succede se disattivo il plugin?</h3>
+<p>I gruppi, i prezzi sui prodotti e le assegnazioni restano salvati, ma per tutti i prezzi tornano normali. Se riattivi il plugin, tutto funziona come prima.</p>
+
+<h2 id="acwpg-pro">10. Cosa aggiunge la versione Pro</h2>
+<p>La versione gratuita copre le basi. La versione Pro aggiunge, tra le altre cose: date di inizio e fine delle offerte, sconti per quantità, prezzi personali per singoli clienti, ordine minimo e metodi di pagamento e di spedizione consentiti per ogni gruppo, importazione ed esportazione CSV, registrazione dei grossisti con approvazione e campi aziendali (ragione sociale, partita IVA e altri) nel modulo di registrazione e al checkout.</p>
+<p>Trovi il confronto completo in <strong>WooCommerce → Grossisti Pro</strong>.</p>
+<div class="acwpg-note">
+	Se passi dal Pro alla versione gratuita, i tuoi gruppi e i prezzi fissi continuano a funzionare. Le funzioni presenti solo nel Pro, come le date delle offerte, vengono ignorate: un prezzo che aveva una data di fine resterà attivo finché non lo modifichi.
+</div>
